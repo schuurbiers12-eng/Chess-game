@@ -1,25 +1,33 @@
-CHESS ASSISTANT PWA — UPDATE
+CHESS BOT PWA — EERSTE RECONSTRUCTIE
 
-This update retains the existing Chess Assistant web interface and keeps its existing game modes, move rating system, profile, ELO, themes, Stockfish analysis, coach content, achievements and PWA setup.
+Inhoud:
+- Responsive schaakinterface voor mobiel en pc.
+- Legale schaakzetten via chess.js.
+- Klikken en slepen om stukken te verplaatsen.
+- Bot met vijf moeilijkheidsinstellingen (heuristische/random tegenstander).
+- Profielnaam, avatar en ELO-instelling.
+- Bordthema's, coachvenster, basisvoortgang en lokale opslag.
+- PWA-manifest en service worker.
 
-Changes in this update:
-- Restored the original filled chess-glyph piece silhouettes from the Python app, coloured white/black with contrasting outlines.
-- Coach-stage setup checks that the target move is legal in the lesson position; lesson progression and wrong-move reset are hardened.
-- Rook now has a beak/talking animation while coach dialogue types.
-- Restored the original mint ChatGPT knot logo, now with an angry-face emoji/expression and a talking animation.
-- Bot mode has 1,600 distinct generated names; bot names are not repeated until all 1,600 have been used on that device.
-- In Bot mode, an offer draw is always accepted (100%) and ends the match as a draw.
-- In GPT mode, an offer draw is always declined (0%); GPT replies with one of several playful taunts, including “Are you scared?”.
-- In Coach mode, the same control pauses/resumes the lesson, since there is no opposing player to accept a chess draw.
-- Cache version is bumped so GitHub Pages clients can load this update after deployment.
+BELANGRIJK:
+Dit is een nieuwe reconstructie op basis van de beschreven functies, niet een exacte omzetting van de oude Python-code.
+De eerste versie bevat nog geen Stockfish-analyse, echte GPT-integratie, volledige 60 unieke achievements,
+of de volledige originele ROOK-stagepuzzels. De knop 'Volgende coachstage' is momenteel een eenvoudige
+voortgangsteller. De schaakbibliotheek wordt geladen via jsDelivr, dus de eerste keer is internet nodig.
 
-PUBLISHING:
-Upload every file from this folder to the root of your GitHub Pages repository and commit directly to main. Replace the existing files when GitHub asks. The page layout itself has not been redesigned.
+TESTEN OP PC:
+1. Pak de ZIP uit.
+2. Open een terminal in de map.
+3. Start een lokale server met: python -m http.server 8000
+4. Open http://localhost:8000
 
-NOTES:
-- This is still a browser/PWA port, not a native iOS app or a Python/Tkinter runtime.
-- Stockfish/chess.js dependencies load from jsDelivr; internet is required to load them.
-- Local profile and achievement data are stored on each device separately.
-- Syntax is checked before packaging; test the live game in Safari/Chrome after publishing.
+Voor installatie als PWA is HTTPS vereist, behalve localhost.
+Voor iPhone:
+1. Zet de website online via een HTTPS-host (bijv. GitHub Pages).
+2. Open de website in Safari.
+3. Tik op Deel -> Zet op beginscherm.
 
-- Move-rating icons are shown in the top-right of the moved piece square: star, check, dot, exclamation, and cross. A pending icon appears while Stockfish evaluates; a neutral question mark appears if no reliable result is returned.
+Dit project is een webapp; het is geen native iOS-app.
+
+TECHNISCHE UPDATE:
+De schaakbibliotheek wordt als ES-module geladen via jsDelivr; hiervoor is internet nodig bij het starten/laden van de app.
