@@ -1,86 +1,112 @@
 <!doctype html>
-<html lang="nl">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#111827">
-  <title>Chess Bot</title>
-  <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="style.css">
-  <link rel="apple-touch-icon" href="icon.svg">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14243A"><title>Chess Assistant</title>
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css"><link rel="apple-touch-icon" href="icon.svg">
 </head>
 <body>
-  <div class="app">
-    <header>
-      <div><div class="eyebrow">CHESS ACADEMY</div><h1>Chess Bot</h1></div>
-      <button id="installBtn" class="ghost" hidden>Installeren</button>
-    </header>
+<div class="app-shell" id="app">
+  <header class="top-header">
+    <div class="brand-mark">♞</div><div class="brand"><div>CHESS ASSISTANT</div><small>YOUR PERSONAL CHESS DESK</small></div>
+    <div class="header-spacer"></div><span class="mode-chip" id="modeChip">ASSISTANT MODE</span>
+    <button class="profile-pill" id="profileOpen"><span id="headerAvatar">♘</span><span id="headerPlayer">Player</span><b>· ELO <span id="headerElo">200</span></b></button>
+  </header>
+  <main class="workspace">
+    <aside class="left-panel panel">
+      <div class="panel-heading"><b>GAME MODES</b><small>Choose how you want to play</small></div>
+      <nav class="mode-list" aria-label="Game modes">
+        <button class="mode-button active" data-mode="assistant"><span>♟</span> ASSISTANT</button>
+        <button class="mode-button" data-mode="bot"><span>⚔</span> PLAY VS BOT</button>
+        <button class="mode-button" data-mode="gpt"><span>✦</span> PLAY VS GPT</button>
+        <button class="mode-button" data-mode="coach"><span>🎓</span> COACH</button>
+        <button class="mode-button" id="achievementsOpen"><span>🏆</span> ACHIEVEMENTS</button>
+      </nav>
+      <div class="separator"></div>
+      <label class="field-label" for="coachTopic">COACH COURSE</label>
+      <select id="coachTopic" class="select-control"></select>
+      <div class="separator"></div>
+      <label class="field-label" for="difficulty">BOT DIFFICULTY</label>
+      <select id="difficulty" class="select-control" disabled>
+        <option>ROOKIE</option><option>EASY</option><option selected>MEDIUM</option><option>HARD</option><option>INSANE</option>
+      </select>
+      <p class="hint" id="difficultyHint">Select a bot mode to enable.</p>
+      <div class="separator"></div>
+      <div class="field-label">QUICK GUIDE</div>
+      <p class="quick-guide"><b>LEFT CLICK / TAP</b><br>Select and move pieces.<br><br><b>DRAG</b><br>Move pieces across the board.<br><br><b>RIGHT CLICK</b><br>Show legal moves and arrows.</p>
+      <div class="separator"></div>
+      <label class="field-label" for="theme">BOARD THEME</label>
+      <select id="theme" class="select-control"></select>
+    </aside>
 
-    <section class="topbar">
-      <div class="profile">
-        <div class="avatar" id="avatar">♟</div>
-        <div><strong id="playerName">Speler</strong><small><span id="elo">800</span> ELO</small></div>
+    <section class="board-column">
+      <div class="board-heading"><b>CHESS BOARD</b><div class="board-tools"><span>STANDARD CHESS</span><button class="icon-button" id="flipBoard" title="Flip board">⟳</button></div></div>
+      <div class="match-strip">
+        <div class="match-player"><div class="match-avatar" id="playerAvatar">♘</div><div><b id="playerMatchName">Player</b><small>ELO <span id="playerMatchElo">200</span></small></div></div>
+        <span class="versus">VS</span>
+        <div class="match-player opponent"><div class="match-avatar" id="opponentAvatar">♞</div><div><b id="opponentName">Stockfish</b><small id="opponentElo">ELO ANALYSIS</small></div></div>
       </div>
-      <button id="profileBtn" class="secondary">Profiel aanpassen</button>
+      <div class="board-frame"><div class="board-wrap"><div id="board" class="chess-board" role="grid" aria-label="Chess board"></div><svg id="arrows" class="arrow-layer" viewBox="0 0 800 800" aria-hidden="true"></svg></div></div>
+      <div class="board-tip">TIP · Right-click a piece to reveal its legal destinations</div>
     </section>
 
-    <main>
-      <section class="game-panel">
-        <div class="opponent"><div class="avatar bot-avatar" id="botAvatar">🤖</div><div><strong id="botName">Chess Bot</strong><small id="botInfo">ELO 800 · Beginner</small></div><span class="pill" id="turnLabel">Jij bent aan zet</span></div>
-        <div id="board" class="board" aria-label="Schaakbord"></div>
-        <div class="board-footer"><span id="status">Wit aan zet</span><span id="moveCount">Zet 1</span></div>
-        <div class="controls">
-          <button id="newGame" class="primary">Nieuw spel</button>
-          <button id="undo" class="secondary">Zet terug</button>
-          <button id="flip" class="secondary">Bord draaien</button>
+    <aside class="right-panel panel">
+      <div class="panel-heading"><b>GAME STATUS</b></div>
+      <div id="status" class="status-bar">WHITE TO MOVE</div>
+      <button id="analyze" class="analyze-button">ANALYZE POSITION&nbsp; →</button>
+      <div class="control-row"><button id="newGame" class="control-button">NEW GAME</button><button id="undo" class="control-button">UNDO</button></div>
+      <div class="separator"></div>
+      <div class="insights-heading"><b id="insightsTitle">MOVE INSIGHTS</b><span id="insightsTag">STOCKFISH</span></div>
+      <div id="outputPanel" class="output-panel" aria-live="polite">Welcome to Chess Assistant.<br><br>Choose a mode on the left.<br><br>ASSISTANT<br>Explore moves and analyze positions.<br><br>PLAY VS BOT<br>Play a normal game against Stockfish.<br><br>PLAY VS GPT<br>A local chaos-style opponent.</div>
+      <section id="gptPanel" class="gpt-panel hidden">
+        <div class="gpt-character" id="gptCharacter" aria-label="ChatGPT knot logo with an angry face">
+          <div class="gpt-logo-wrap">
+            <svg viewBox="0 0 190 190" role="img" aria-label="Original mint ChatGPT knot logo with an angry expression">
+              <circle cx="95" cy="92" r="78" fill="#153d3a" stroke="#3d897e" stroke-width="3"/>
+              <g fill="none" stroke="#b8f4e8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M94 31 C119 24 141 44 131 68 C125 83 105 85 94 98 C83 111 63 108 57 91 C49 70 70 56 94 60 C120 64 137 83 130 106 C122 131 97 136 81 121 C64 105 74 84 94 78 C115 72 135 87 132 108 C129 130 108 147 87 135 C67 123 61 98 78 82 C95 66 117 66 130 84 C144 102 132 126 116 135"/>
+              </g>
+              <path d="M72 86 Q82 89 91 96 Q82 94 73 99Z M118 86 Q108 89 99 96 Q108 94 117 99Z" fill="#08211f"/>
+              <ellipse cx="82" cy="101" rx="4.2" ry="4.8" fill="#08211f"/>
+              <ellipse cx="108" cy="101" rx="4.2" ry="4.8" fill="#08211f"/>
+              <path id="gptMouth" d="M82 124 Q95 111 108 124" fill="none" stroke="#08211f" stroke-width="4.5" stroke-linecap="round"/>
+            </svg>
+            <span class="gpt-angry-emoji" aria-hidden="true">😠</span>
+          </div>
+          <strong>CHATGPT · CHAOS OPPONENT</strong>
         </div>
+        <div class="dialogue gpt-dialogue"><small id="gptStatus">GPT · READY TO ROAST</small><p id="gptText">Make your move. I dare you.</p></div>
       </section>
+      <section id="coachPanel" class="coach-panel hidden">
+        <div class="rook-header">
+          <svg class="rook-svg" viewBox="0 0 176 190" role="img" aria-label="Rook, blue owl chess coach">
+            <ellipse cx="88" cy="177" rx="65" ry="8" fill="#07111d"/>
+            <path d="M48 124 L20 157 L56 149 M120 124 L154 157 L116 149" fill="#176c91" stroke="#69d9d0" stroke-width="3"/>
+            <ellipse cx="43" cy="118" rx="21" ry="40" fill="#176b91" stroke="#58c9c5" stroke-width="2"/><ellipse cx="133" cy="118" rx="21" ry="40" fill="#176b91" stroke="#58c9c5" stroke-width="2"/>
+            <path d="M36 58 Q27 17 75 50 L101 50 Q148 13 141 72 L141 126 Q138 168 88 173 Q38 168 35 126Z" fill="#1687a5" stroke="#9AEFE5" stroke-width="3"/>
+            <path d="M48 74 L42 31 L76 55 M100 55 L135 31 L128 74" fill="#155a8d" stroke="#70bce7" stroke-width="3"/>
+            <ellipse cx="65" cy="94" rx="27" ry="31" fill="#fff0d5" stroke="#e9c98e" stroke-width="2"/><ellipse cx="111" cy="94" rx="27" ry="31" fill="#fff0d5" stroke="#e9c98e" stroke-width="2"/>
+            <circle cx="66" cy="93" r="14" fill="#e7a83f" stroke="#9c632a" stroke-width="2"/><circle cx="110" cy="93" r="14" fill="#e7a83f" stroke="#9c632a" stroke-width="2"/><circle cx="66" cy="93" r="7" fill="#101a22"/><circle cx="110" cy="93" r="7" fill="#101a22"/><circle cx="61" cy="87" r="3" fill="white"/><circle cx="105" cy="87" r="3" fill="white"/>
+            <path id="rookBeak" class="rook-beak" d="M83 112 L96 112 L89 124Z" fill="#f2a93b" stroke="#a86a27" stroke-width="2"/>
+            <ellipse cx="88" cy="150" rx="33" ry="25" fill="#fff0d5" stroke="#fff" stroke-width="2"/><circle cx="88" cy="154" r="10" fill="#e6b94f"/><text x="88" y="158" font-size="11" text-anchor="middle" fill="#263a4d">♟</text>
+            <path d="M24 49 L88 24 L153 49 L88 72Z" fill="#101a2d" stroke="#a8d5eb" stroke-width="2"/><path d="M150 49 L157 75" stroke="#e9bc55" stroke-width="3"/><circle cx="157" cy="77" r="4" fill="#f2c45e"/>
+          </svg>
+          <div><h2>ROOK</h2><small>CHESS ACADEMY</small><p>Blue owl · Your personal chess tutor</p></div>
+        </div>
+        <div class="dialogue coach-dialogue"><div><b>ROOK · YOUR CHESS COACH</b><span id="coachTalkStatus">READY</span></div><p id="coachText">Welcome to the Academy! Make your first move.</p></div>
+        <div class="stage-label" id="stageLabel">STAGE 1 OF 20 · PAWN POWER</div>
+        <h3 id="coachHeading">WELCOME TO CHESS ACADEMY</h3>
+        <div class="progress-caption" id="coachProgressText">COURSE PROGRESS&nbsp;&nbsp; 0 / 20</div><div class="progress-track"><div id="coachProgress"></div></div>
+      </section>
+    </aside>
+  </main>
+  <footer>Chess Assistant · Progress and profile are saved on this device.</footer>
+</div>
 
-      <aside class="side-panel">
-        <section class="card">
-          <div class="card-title">Spelmodus</div>
-          <div class="mode-grid">
-            <button class="mode active" data-mode="bot">🤖<span>Tegen bot</span></button>
-            <button class="mode" data-mode="gpt">✨<span>Tegen GPT</span></button>
-            <button class="mode" data-mode="coach">🦉<span>Coach</span></button>
-          </div>
-          <label for="difficulty">Moeilijkheid</label>
-          <select id="difficulty"><option value="rookie">Rookie</option><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option><option value="insane">Insane</option></select>
-          <label for="theme">Bordstijl</label>
-          <select id="theme"><option value="classic">Klassiek</option><option value="forest">Bos</option><option value="blue">Blauw</option><option value="purple">Paars</option></select>
-        </section>
-
-        <section class="card">
-          <div class="card-title">ROOK · Schaakcoach</div>
-          <div class="coach">
-            <div class="owl">🦉</div>
-            <div><strong id="coachTitle">Welkom terug!</strong><p id="coachText">Kies een stuk en tik op een bestemming om een zet te doen. Je kunt ook stukken slepen.</p></div>
-          </div>
-          <div class="progress"><div id="progressBar"></div></div>
-          <small id="progressText">0 van 20 coachstages voltooid</small>
-          <button id="coachNext" class="secondary full">Volgende coachstage</button>
-        </section>
-
-        <section class="card">
-          <div class="card-title">Voortgang</div>
-          <div class="stats"><div><strong id="games">0</strong><small>Spellen</small></div><div><strong id="wins">0</strong><small>Gewonnen</small></div><div><strong id="achievements">0/60</strong><small>Achievements</small></div></div>
-          <div class="card-title moves-title">Zetten</div>
-          <div id="moveList" class="move-list">Nog geen zetten</div>
-        </section>
-      </aside>
-    </main>
-    <footer>Chess Bot · Je voortgang wordt op dit apparaat opgeslagen.</footer>
-  </div>
-
-  <dialog id="profileDialog">
-    <form method="dialog" id="profileForm">
-      <h2>Jouw profiel</h2>
-      <label>Naam<input id="nameInput" maxlength="18" value="Speler"></label>
-      <label>Profielfiguur<select id="avatarInput"><option>♟</option><option>👑</option><option>🐺</option><option>🦊</option><option>🐉</option><option>⭐</option></select></label>
-      <label>ELO<input id="eloInput" type="number" min="100" max="3000" value="800"></label>
-      <div class="dialog-actions"><button class="secondary" value="cancel">Annuleren</button><button class="primary" id="saveProfile" value="save">Opslaan</button></div>
-    </form>
-  </dialog>
-  <script type="module" src="app.js"></script>
-</body>
-</html>
+<dialog id="profileDialog" class="modal"><form id="profileForm"><div class="modal-heading"><span>MY PLAYER PROFILE</span><button type="button" class="modal-close" data-close="profileDialog">×</button></div><p class="modal-sub">Your rating is saved locally and updated after Bot matches.</p><label>PLAYER NAME<input id="profileName" maxlength="20" required></label><div class="elo-info">YOUR ELO <b id="profileElo">200</b><small>Changes only after PLAY VS BOT games.</small></div><label>PROFILE ICON<select id="profileAvatar"></select></label><label>CHESSBOARD THEME<select id="profileTheme"></select></label><button class="save-button" type="submit">SAVE PROFILE</button></form></dialog>
+<dialog id="achievementDialog" class="modal achievement-modal"><div class="modal-heading"><span>🏆 ACHIEVEMENTS</span><button type="button" class="modal-close" data-close="achievementDialog">×</button></div><div class="ach-summary"><b id="achievementCount">0 / 60</b><span>UNLOCKED</span><div class="progress-track"><div id="achievementProgress"></div></div></div><div id="achievementGrid" class="achievement-grid"></div></dialog>
+<dialog id="gameOverDialog" class="modal"><div class="modal-heading"><span>GAME FINISHED</span><button type="button" class="modal-close" data-close="gameOverDialog">×</button></div><div class="game-over-content"><div id="gameOverIcon">♛</div><h2 id="gameOverTitle">CHECKMATE</h2><p id="gameOverText">Game finished.</p><button id="gameOverNew" class="save-button">NEW GAME</button></div></dialog>
+<div id="toastArea" class="toast-area" aria-live="polite"></div>
+<div id="stars" class="star-layer" aria-hidden="true"></div>
+<script type="module" src="app.js"></script>
+</body></html>

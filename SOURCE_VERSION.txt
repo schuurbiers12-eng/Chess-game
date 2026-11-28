@@ -1,0 +1,2 @@
+Chess Assistant PWA update — restored original piece and GPT character look.
+Only the requested targeted changes: original filled chess glyphs, original mint GPT knot logo with angry expression, and visible move-rating icons at the top-right of the played piece. Existing page layout, game modes, bot names, coach lessons, draw-offer behavior, achievements, profiles, themes and talking animations are retained.
