@@ -1,33 +1,31 @@
-CHESS BOT PWA — EERSTE RECONSTRUCTIE
+CHESS ASSISTANT — WEB/PWA PORT
+================================
+Deze map is de webversie die op basis van de laatste opgeslagen Python/Tkinter-broncode is opgebouwd.
 
-Inhoud:
-- Responsive schaakinterface voor mobiel en pc.
-- Legale schaakzetten via chess.js.
-- Klikken en slepen om stukken te verplaatsen.
-- Bot met vijf moeilijkheidsinstellingen (heuristische/random tegenstander).
-- Profielnaam, avatar en ELO-instelling.
-- Bordthema's, coachvenster, basisvoortgang en lokale opslag.
-- PWA-manifest en service worker.
+Wat de port bevat:
+- Vier modi: Assistant, Play vs Bot, Play vs GPT en Coach.
+- Schaken via chess.js met legale zetten, rokade, en passant en promotie.
+- Drag-and-drop en tik/klik bediening; rechtsklik toont legale bestemmingen.
+- Profielnaam, profielicoon, ELO, vijf moeilijkheidsgraden en vijf bordthema's.
+- Random botprofiel; ELO-aanpassing na Bot-partijen.
+- GPT-karakter/chat en een lokale chaos-/tactische tegenstander die volgens de huidige opgeslagen Python-bron legale zetten gebruikt.
+- ROOK-coach met de 6 stukbewegingsoefeningen plus de 14 FEN-puzzels uit de Python-bron.
+- Alle 60 achievement-teksten uit de Python-bron en lokale voortgangsopslag.
+- PWA-manifest en service worker voor iOS en desktop.
+- Stockfish 19 lite single-threaded als browser-worker via jsDelivr; als de engine/CDN niet beschikbaar is, valt de Bot terug op een beperkte lokale zetselectie.
 
-BELANGRIJK:
-Dit is een nieuwe reconstructie op basis van de beschreven functies, niet een exacte omzetting van de oude Python-code.
-De eerste versie bevat nog geen Stockfish-analyse, echte GPT-integratie, volledige 60 unieke achievements,
-of de volledige originele ROOK-stagepuzzels. De knop 'Volgende coachstage' is momenteel een eenvoudige
-voortgangsteller. De schaakbibliotheek wordt geladen via jsDelivr, dus de eerste keer is internet nodig.
+Eerlijke beperkingen t.o.v. de desktopcode:
+- Dit is een port/reconstructie van de interface en kernlogica, geen pixel-perfecte Tkinter-kopie.
+- De Python-code gebruikt lokale bestanden chess_profile.json/chess_achievements.json; de PWA bewaart die gegevens in localStorage op het betreffende apparaat. Data synchroniseert niet automatisch tussen pc en iPhone.
+- Move-rating op basis van engine-centipawn-loss en enkele specifieke desktopanimaties zijn nog niet volledig overgezet.
+- GPT-modus in de bijgeleverde laatste Python-bron selecteert legale zetten; de code bevat een methode voor ongewone zetten, maar die wordt in de actuele keuze-functie niet gebruikt.
 
-TESTEN OP PC:
-1. Pak de ZIP uit.
-2. Open een terminal in de map.
-3. Start een lokale server met: python -m http.server 8000
-4. Open http://localhost:8000
+Publiceren:
+- Upload alle bestanden in deze map naar de hoofdmap van je GitHub Pages-repository.
+- Ga naar Settings > Pages, selecteer main en /(root), Save.
+- Open de live URL in Safari op iPhone > Deel > Zet op beginscherm.
 
-Voor installatie als PWA is HTTPS vereist, behalve localhost.
-Voor iPhone:
-1. Zet de website online via een HTTPS-host (bijv. GitHub Pages).
-2. Open de website in Safari.
-3. Tik op Deel -> Zet op beginscherm.
-
-Dit project is een webapp; het is geen native iOS-app.
-
-TECHNISCHE UPDATE:
-De schaakbibliotheek wordt als ES-module geladen via jsDelivr; hiervoor is internet nodig bij het starten/laden van de app.
+Stockfish:
+- Deze PWA laadt een Stockfish 19.0.1 lite single-threaded WebAssembly worker van jsDelivr.
+- Het betreft de externe, onveranderde Stockfish.js-build (GPL-3.0). De enginebestanden worden niet in deze ZIP gebundeld; internet is nodig om de engine voor de eerste keer te laden.
+- Bron- en pakketinformatie: https://www.npmjs.com/package/stockfish
